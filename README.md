@@ -1,8 +1,8 @@
 # Patchline Open-Source EU Compliance Toolkit (EAA + CRA)
 
-<!-- mcp-name: io.github.patchline-dev/patchline-compliance-mcp -->
+<!-- mcp-name: io.github.patchline-software/patchline-compliance-mcp -->
 
-Deterministic open-source CLI tools, GitHub Action, and Model Context Protocol (MCP) server for two active European Union engineering mandates:
+Deterministic open-source CLI tools, GitHub Action, and live Streamable-HTTP Model Context Protocol (MCP) server for two active European Union engineering mandates:
 
 1. **European Accessibility Act (Directive (EU) 2019/882) & WCAG 2.2 AA for Shopify OS 2.0**:
    - `scanner/audit_store.py`: headless Chromium + official `axe-core` storefront diagnostic checking WCAG 2.2 AA DOM violations, `/pages/accessibility` Annex V conformance, and legacy third-party overlay widgets.
@@ -14,11 +14,32 @@ Deterministic open-source CLI tools, GitHub Action, and Model Context Protocol (
    - Free browser CycloneDX 1.6 + OSV scanner & RFC 9116 `security.txt` generator: https://patchline-af3.pages.dev/cra/
    - Commercial EU CRA Article 14 Engineering & Procurement Pack with OpenVEX builder, GitLab/GitHub CI templates, and ENISA 24h/72h/14d reporting playbook ($59 one-time): https://patchlineeaa.gumroad.com/l/eu-cra-kit
 
+## Live Remote MCP Server (Zero Install, Streamable HTTP)
+
+Connect Claude, Cursor, Windsurf, or VS Code directly to our hosted Cloudflare Workers endpoint:
+
+```json
+{
+  "mcpServers": {
+    "patchline-compliance": {
+      "url": "https://patchline-mcp.patchline-dev-83d.workers.dev/mcp"
+    }
+  }
+}
+```
+
+Exposed live MCP tools:
+- `audit_shopify_eaa_edge`: Live edge WCAG 2.2 AA markup check, `/pages/accessibility` verification, overlay detection, and Shopify March 1, 2027 `ScriptTag` sunset scan.
+- `generate_eaa_annex_v_statement`: Ready-to-publish HTML for `/pages/accessibility` (Directive (EU) 2019/882 Annex V + UK Equality Act 2010).
+- `audit_dependencies_cra_article14`: Live OSV.dev + CISA KEV active-exploit scan for EU Cyber Resilience Act Article 14 (24h ENISA reporting triggers).
+- `generate_cyclonedx_16_sbom`: Spec-valid CycloneDX v1.6 JSON SBOM builder with Package URLs (`purl`).
+- `generate_rfc9116_security_txt`: RFC 9116 `/.well-known/security.txt` generator aligned with CRA Annex I Part II.
+
 ## GitHub Action Usage
 
 ```yaml
 - name: EU CRA SBOM & CISA KEV Check
-  uses: patchline-dev/patchline-compliance-mcp@v1.0.0
+  uses: patchline-software/patchline-compliance-mcp@v1.0.0
   with:
     manifest: package-lock.json
     project_name: my-service
@@ -35,13 +56,12 @@ python3 cra-cli/cra_guard.py package-lock.json --sbom-out cra-sbom.cdx.json --fa
 uv run scanner/audit_store.py https://your-store.co.uk audit-report.json
 ```
 
-## Connect via MCP (`stdio` or Streamable HTTP)
+## Connect Local stdio MCP Server
 
-Local stdio MCP configuration:
 ```json
 {
   "mcpServers": {
-    "patchline-compliance": {
+    "patchline-compliance-local": {
       "command": "uv",
       "args": ["run", "mcp-server/patchline_mcp.py"]
     }
