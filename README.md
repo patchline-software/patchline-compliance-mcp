@@ -2,6 +2,10 @@
 
 <!-- mcp-name: io.github.patchline-software/patchline-compliance-mcp -->
 
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Patchline%20EU%20CRA%20Gate-2ea44f?logo=github)](https://github.com/marketplace/actions/patchline-eu-cra-sbom-gate)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-Active%20v1.2.0-2563eb)](https://registry.modelcontextprotocol.io/v0.1/servers?search=patchline-software)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
+
 Deterministic open-source CLI tools, GitHub Action, and live Streamable-HTTP Model Context Protocol (MCP) server for two active European Union engineering mandates:
 
 1. **European Accessibility Act (Directive (EU) 2019/882) & WCAG 2.2 AA for Shopify OS 2.0**:
