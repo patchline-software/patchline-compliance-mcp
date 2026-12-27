@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.patchline-software/patchline-compliance-mcp",
   "title": "Patchline EU Compliance MCP (Shopify EAA & EU CRA SBOM/KEV)",
-  "description": "Deterministic WCAG 2.2 AA / EAA storefront auditor, EU Cyber Resilience Act Article 14 OSV + CISA KEV dependency scanner, CycloneDX 1.6 SBOM builder, and RFC 9116 security.txt generator.",
+  "description": "EU EAA (Shopify WCAG 2.2 AA) and EU CRA (CycloneDX 1.6, OSV + CISA KEV) compliance MCP server.",
   "version": "1.2.0",
   "websiteUrl": "https://patchline-af3.pages.dev",
   "repository": {
