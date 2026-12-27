@@ -1,0 +1,11 @@
+# Smithery.ai & Glama.ai MCP Registry Manifest ($0 Inbound Distribution)
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |-
+    (config) => ({
+      command: 'uv',
+      args: ['run', 'mcp-server/patchline_mcp.py']
+    })

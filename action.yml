@@ -1,0 +1,42 @@
+name: "Patchline EU CRA & SBOM Gate"
+description: "Generate a CycloneDX 1.6 SBOM and check dependencies against live OSV.dev and CISA KEV for EU Cyber Resilience Act Article 14."
+author: "Patchline Software"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  manifest:
+    description: "Path to package-lock.json, pnpm-lock.yaml, requirements.txt, uv.lock, Cargo.lock, or go.sum"
+    required: true
+    default: "package-lock.json"
+  project_name:
+    description: "Application name embedded in CycloneDX 1.6 metadata"
+    required: false
+    default: "application"
+  project_version:
+    description: "Application version embedded in CycloneDX 1.6 metadata"
+    required: false
+    default: "1.0.0"
+  sbom_out:
+    description: "Output path for CycloneDX 1.6 JSON SBOM"
+    required: false
+    default: "cra-sbom.cdx.json"
+  report_out:
+    description: "Output path for CRA Article 14 JSON audit report"
+    required: false
+    default: "cra-article14-report.json"
+  fail_on_kev:
+    description: "Fail the workflow if an unmitigated actively exploited CISA KEV vulnerability is detected (true/false)"
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - name: Run Patchline CRA-Guard SBOM & KEV Check
+      shell: bash
+      run: |
+        FAIL_FLAG=""
+        if [ "${{ inputs.fail_on_kev }}" = "true" ]; then
+          FAIL_FLAG="--fail-on-kev"
+        fi
+        python3 "${{ github.action_path }}/cra-cli/cra_guard.py" "${{ inputs.manifest }}"           --project-name "${{ inputs.project_name }}"           --project-version "${{ inputs.project_version }}"           --sbom-out "${{ inputs.sbom_out }}"           --report-out "${{ inputs.report_out }}"           $FAIL_FLAG

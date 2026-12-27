@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.patchline-dev/patchline-compliance-mcp",
+  "title": "Patchline EU Compliance MCP (Shopify EAA & EU CRA SBOM/KEV)",
+  "description": "Deterministic WCAG 2.2 AA / EAA storefront auditor, EU Cyber Resilience Act Article 14 OSV + CISA KEV dependency scanner, CycloneDX 1.6 SBOM builder, and RFC 9116 security.txt generator.",
+  "version": "1.2.0",
+  "websiteUrl": "https://patchline-af3.pages.dev",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://patchline-mcp.workers.dev/mcp"
+    }
+  ]
+}
