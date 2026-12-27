@@ -37,6 +37,8 @@ Exposed live MCP tools:
 
 ## GitHub Action Usage
 
+Available on [GitHub Marketplace (Patchline EU CRA & SBOM Gate)](https://github.com/marketplace/actions/patchline-eu-cra-sbom-gate):
+
 ```yaml
 - name: EU CRA SBOM & CISA KEV Check
   uses: patchline-software/patchline-compliance-mcp@v1.0.0
