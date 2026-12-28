@@ -11,12 +11,12 @@ Deterministic open-source CLI tools, GitHub Action, and live Streamable-HTTP Mod
 1. **European Accessibility Act (Directive (EU) 2019/882) & WCAG 2.2 AA for Shopify OS 2.0**:
    - `scanner/audit_store.py`: headless Chromium + official `axe-core` storefront diagnostic checking WCAG 2.2 AA DOM violations, `/pages/accessibility` Annex V conformance, and legacy third-party overlay widgets.
    - Free browser EAA Annex V HTML generator: https://patchline-af3.pages.dev/#statement-generator
-   - Commercial drop-in Shopify theme remediation kit ($49 one-time): https://patchlineeaa.gumroad.com/l/shopify-eaa-kit
+   - Commercial drop-in Shopify theme remediation kit ($49 one-time): https://payhip.com/b/UGqFl
 
 2. **EU Cyber Resilience Act (Regulation (EU) 2024/2847, Article 14) SBOM & CISA KEV Gate**:
    - `cra-cli/cra_guard.py` + root `action.yml`: zero-dependency Python 3.11+ CLI and GitHub Action generating spec-valid **CycloneDX v1.6 JSON SBOMs** and checking pinned dependencies against live **OSV.dev** and the **CISA Known Exploited Vulnerabilities (KEV)** catalog.
    - Free browser CycloneDX 1.6 + OSV scanner & RFC 9116 `security.txt` generator: https://patchline-af3.pages.dev/cra/
-   - Commercial EU CRA Article 14 Engineering & Procurement Pack with OpenVEX builder, GitLab/GitHub CI templates, and ENISA 24h/72h/14d reporting playbook ($59 one-time): https://patchlineeaa.gumroad.com/l/eu-cra-kit
+   - Commercial EU CRA Article 14 Engineering & Procurement Pack with OpenVEX builder, GitLab/GitHub CI templates, and ENISA 24h/72h/14d reporting playbook ($59 one-time): https://payhip.com/b/kAXWr
 
 ## Live Remote MCP Server (Zero Install, Streamable HTTP)
 
